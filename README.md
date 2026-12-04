@@ -53,6 +53,14 @@ nix develop .#aarch64 -c cargo build --release --target aarch64-unknown-linux-gn
 
 The aarch64 build, meant for the Steam Frame, links but hasn't been run on the device.
 
+## Golden regression test
+
+`cargo test --release --test golden` renders seeded noise at 47 direction/distance cases
+and compares ILD, ITD, third-octave band levels per ear and overall level with
+`tests/golden/hrtf_golden.csv` (0.5 dB, 1 sample), plus invariants (ILD sign, mirror
+symmetry, falloff, a click detector on a moving source). Regenerate the table only on
+purpose: `UPDATE_GOLDEN=1 cargo test --release --test golden`.
+
 ## Validation
 
 The bench (`bench/run_bench.py`) renders noise and speech through Prim's old Godot +
